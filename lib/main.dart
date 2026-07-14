@@ -4,6 +4,7 @@ import 'package:logoboko/firebase_options.dart';
 import 'package:logoboko/providers/_main.dart';
 import 'package:logoboko/router/router.dart';
 import 'package:logoboko/services/hive_service.dart';
+import 'package:logoboko/utils/app_theme.dart';
 import 'package:provider/provider.dart';
 
 Future<void> main() async {
@@ -38,9 +39,7 @@ class MyApp extends StatelessWidget {
     return MaterialApp.router(
       debugShowCheckedModeBanner: false,
       title: 'LogoBoko',
-      theme: ThemeData(
-        colorScheme: .fromSeed(seedColor: Colors.blueGrey),
-      ),
+      theme: AppTheme.theme,
       routerConfig: AppRouter.router,
     );
   }

@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
+import 'package:logoboko/router/router.dart';
 import 'package:logoboko/utils/app_assets.dart';
 
 class LoginPage extends StatelessWidget {
@@ -9,10 +11,6 @@ class LoginPage extends StatelessWidget {
     return Scaffold(
       backgroundColor: const Color(0xffF7F9FB),
       appBar: AppBar(
-        backgroundColor: Colors.white,
-        surfaceTintColor: Colors.white,
-        shadowColor: const Color(0xffC6C6CD),
-
         title: Row(
           spacing: 4,
           children: [
@@ -21,10 +19,15 @@ class LoginPage extends StatelessWidget {
               width: 50,
               height: 50,
             ),
-            const Text('LogoBoko'),
+            const Text(
+              'LogoBoko',
+              style: TextStyle(
+                color: Color(0xff0058BE),
+                fontWeight: FontWeight.bold,
+              ),
+            ),
           ],
         ),
-        elevation: 8,
       ),
       body: Padding(
         padding: const EdgeInsets.all(8),
@@ -95,17 +98,8 @@ class LoginPage extends StatelessWidget {
                       children: [
                         Expanded(
                           child: TextFormField(
-                            decoration: InputDecoration(
-                              border: OutlineInputBorder(
-                                borderRadius: BorderRadius.circular(0),
-                                borderSide: const BorderSide(
-                                  color: Color(0xffE2E8F0),
-                                ),
-                              ),
+                            decoration: const InputDecoration(
                               hintText: 'e.g. DOC-12345 or Email',
-                              hintStyle: const TextStyle(
-                                color: Color(0xffC6C6CD),
-                              ),
                             ),
                           ),
                         ),
@@ -126,17 +120,8 @@ class LoginPage extends StatelessWidget {
                       children: [
                         Expanded(
                           child: TextFormField(
-                            decoration: InputDecoration(
-                              border: OutlineInputBorder(
-                                borderRadius: BorderRadius.circular(0),
-                                borderSide: const BorderSide(
-                                  color: Color(0xffE2E8F0),
-                                ),
-                              ),
+                            decoration: const InputDecoration(
                               hintText: '********',
-                              hintStyle: const TextStyle(
-                                color: Color(0xffC6C6CD),
-                              ),
                             ),
                           ),
                         ),
@@ -157,11 +142,6 @@ class LoginPage extends StatelessWidget {
                       ),
                       const Spacer(),
                       TextButton(
-                        style: ElevatedButton.styleFrom(
-                          shape: RoundedRectangleBorder(
-                            borderRadius: BorderRadius.circular(0),
-                          ),
-                        ),
                         onPressed: () {},
                         child: const Text(
                           'Forgot Password ?',
@@ -175,18 +155,9 @@ class LoginPage extends StatelessWidget {
                   Padding(
                     padding: const EdgeInsets.all(16),
                     child: ElevatedButton(
-                      style: ElevatedButton.styleFrom(
-                        backgroundColor: Colors.black,
-                        foregroundColor: Colors.white,
-                        shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(0),
-                        ),
-                        padding: const EdgeInsets.symmetric(
-                          horizontal: 16,
-                          vertical: 16,
-                        ),
-                      ),
-                      onPressed: () {},
+                      onPressed: () {
+                        GoRouter.of(context).goNamed(AppRouter.dashboard);
+                      },
                       child: const Text(
                         'Login',
                         style: TextStyle(
