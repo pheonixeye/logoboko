@@ -1,0 +1,14 @@
+{
+    "flutter": {
+        "platforms": {
+            "dart": {
+                "lib/firebase_options.dart": {
+                    "projectId": "logoboko",
+                    "configurations": {
+                        "web": "1:111040112130:web:ab38ddf01e33664bd3291b"
+                    }
+                }
+            }
+        }
+    }
+}
