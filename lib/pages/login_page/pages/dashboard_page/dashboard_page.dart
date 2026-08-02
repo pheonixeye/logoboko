@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:logoboko/models/dashboard_dummy.dart';
 import 'package:logoboko/pages/login_page/pages/dashboard_page/case_view_card.dart';
+import 'package:logoboko/providers/px_theme.dart';
 import 'package:logoboko/utils/app_assets.dart';
+import 'package:provider/provider.dart';
 
 class DashboardPage extends StatelessWidget {
   const DashboardPage({super.key});
@@ -9,7 +11,6 @@ class DashboardPage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: Colors.white,
       appBar: AppBar(
         automaticallyImplyLeading: false,
         automaticallyImplyActions: false,
@@ -24,7 +25,6 @@ class DashboardPage extends StatelessWidget {
             const Text(
               'LogoBoko',
               style: TextStyle(
-                color: Color(0xff0058BE),
                 fontWeight: FontWeight.bold,
               ),
             ),
@@ -32,10 +32,11 @@ class DashboardPage extends StatelessWidget {
         ),
         actions: [
           IconButton(
-            onPressed: () {},
+            onPressed: () {
+              context.read<PxTheme>().toggleTheme();
+            },
             icon: const Icon(
               Icons.menu,
-              color: Color(0xff45464D),
             ),
           ),
         ],
@@ -64,7 +65,6 @@ class DashboardPage extends StatelessWidget {
                   style: TextStyle(
                     fontSize: 16,
                     fontWeight: FontWeight.normal,
-                    color: Color(0xff45464D),
                   ),
                   textAlign: TextAlign.center,
                 ),
@@ -72,32 +72,14 @@ class DashboardPage extends StatelessWidget {
               ],
             ),
             const SizedBox(height: 10),
-            Column(
+            const Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Row(
                   children: [
                     Expanded(
-                      child: Container(
-                        decoration: BoxDecoration(
-                          color: const Color(0xffF7F9FB),
-                          borderRadius: BorderRadius.circular(0),
-                          boxShadow: const [
-                            BoxShadow(
-                              color: Color(0xffE2E8F0),
-                              offset: Offset(1, 1),
-                              blurRadius: 1,
-                              spreadRadius: 1,
-                            ),
-                            BoxShadow(
-                              color: Color(0xffE2E8F0),
-                              offset: Offset(-1, -1),
-                              blurRadius: 1,
-                              spreadRadius: 1,
-                            ),
-                          ],
-                        ),
-                        child: const Padding(
+                      child: Card(
+                        child: Padding(
                           padding: EdgeInsets.symmetric(horizontal: 24),
                           child: Column(
                             crossAxisAlignment: CrossAxisAlignment.start,
@@ -108,7 +90,6 @@ class DashboardPage extends StatelessWidget {
                                   Text(
                                     'TOTAL CASES',
                                     style: TextStyle(
-                                      color: Color(0xff52535A),
                                       fontSize: 16,
                                       fontWeight: FontWeight.w600,
                                     ),
@@ -116,7 +97,6 @@ class DashboardPage extends StatelessWidget {
                                   Spacer(),
                                   Icon(
                                     Icons.perm_contact_cal,
-                                    color: Color(0xff76777D),
                                   ),
                                 ],
                               ),
@@ -126,7 +106,6 @@ class DashboardPage extends StatelessWidget {
                                 style: TextStyle(
                                   fontSize: 48,
                                   fontWeight: FontWeight.bold,
-                                  color: Color(0xff0058BE),
                                 ),
                               ),
                               SizedBox(height: 20),
@@ -137,31 +116,13 @@ class DashboardPage extends StatelessWidget {
                     ),
                   ],
                 ),
-                const SizedBox(height: 24),
+                SizedBox(height: 24),
                 Row(
                   spacing: 16,
                   children: [
                     Expanded(
-                      child: Container(
-                        decoration: BoxDecoration(
-                          color: const Color(0xffF7F9FB),
-                          borderRadius: BorderRadius.circular(0),
-                          boxShadow: const [
-                            BoxShadow(
-                              color: Color(0xffE2E8F0),
-                              offset: Offset(1, 1),
-                              blurRadius: 1,
-                              spreadRadius: 1,
-                            ),
-                            BoxShadow(
-                              color: Color(0xffE2E8F0),
-                              offset: Offset(-1, -1),
-                              blurRadius: 1,
-                              spreadRadius: 1,
-                            ),
-                          ],
-                        ),
-                        child: const Padding(
+                      child: Card(
+                        child: Padding(
                           padding: EdgeInsets.symmetric(horizontal: 24),
                           child: Column(
                             crossAxisAlignment: CrossAxisAlignment.start,
@@ -172,7 +133,6 @@ class DashboardPage extends StatelessWidget {
                                   Text(
                                     'THIS WEEK',
                                     style: TextStyle(
-                                      color: Color(0xff52535A),
                                       fontSize: 16,
                                       fontWeight: FontWeight.w600,
                                     ),
@@ -180,7 +140,6 @@ class DashboardPage extends StatelessWidget {
                                   Spacer(),
                                   Icon(
                                     Icons.calendar_month,
-                                    color: Color(0xff76777D),
                                   ),
                                 ],
                               ),
@@ -217,32 +176,8 @@ class DashboardPage extends StatelessWidget {
                       ),
                     ),
                     Expanded(
-                      child: Container(
-                        decoration: BoxDecoration(
-                          color: const Color(0xffF7F9FB),
-                          borderRadius: BorderRadius.circular(0),
-                          border: const Border(
-                            left: BorderSide(
-                              width: 4,
-                              color: Color(0xffEAB308),
-                            ),
-                          ),
-                          boxShadow: const [
-                            BoxShadow(
-                              color: Color(0xffE2E8F0),
-                              offset: Offset(1, 1),
-                              blurRadius: 1,
-                              spreadRadius: 1,
-                            ),
-                            BoxShadow(
-                              color: Color(0xffE2E8F0),
-                              offset: Offset(-1, -1),
-                              blurRadius: 1,
-                              spreadRadius: 1,
-                            ),
-                          ],
-                        ),
-                        child: const Padding(
+                      child: Card(
+                        child: Padding(
                           padding: EdgeInsets.symmetric(horizontal: 24),
                           child: Column(
                             crossAxisAlignment: CrossAxisAlignment.start,
@@ -253,7 +188,6 @@ class DashboardPage extends StatelessWidget {
                                   Text(
                                     'PENDING',
                                     style: TextStyle(
-                                      color: Color(0xff52535A),
                                       fontSize: 16,
                                       fontWeight: FontWeight.w600,
                                     ),
@@ -315,9 +249,6 @@ class DashboardPage extends StatelessWidget {
                   onPressed: () {},
                   child: const Text(
                     'View All',
-                    style: TextStyle(
-                      color: Color(0xff0058BE),
-                    ),
                   ),
                 ),
               ],

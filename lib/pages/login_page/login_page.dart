@@ -9,7 +9,6 @@ class LoginPage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: const Color(0xffF7F9FB),
       appBar: AppBar(
         title: Row(
           spacing: 4,
@@ -22,7 +21,6 @@ class LoginPage extends StatelessWidget {
             const Text(
               'LogoBoko',
               style: TextStyle(
-                color: Color(0xff0058BE),
                 fontWeight: FontWeight.bold,
               ),
             ),
@@ -33,32 +31,7 @@ class LoginPage extends StatelessWidget {
         padding: const EdgeInsets.all(8),
         child: Padding(
           padding: const EdgeInsets.symmetric(vertical: 24),
-          child: Container(
-            decoration: BoxDecoration(
-              color: const Color(0xffffffff),
-              borderRadius: BorderRadiusGeometry.circular(4),
-              border: const Border(
-                top: BorderSide(
-                  color: Color(0xff0058BE),
-                  width: 4,
-                ),
-              ),
-              boxShadow: const [
-                BoxShadow(
-                  color: Color(0xffE2E8F0),
-                  offset: Offset(1, 1),
-                  blurRadius: 1,
-                  spreadRadius: 1,
-                ),
-                BoxShadow(
-                  color: Color(0xffE2E8F0),
-                  offset: Offset(-1, -1),
-                  blurRadius: 1,
-                  spreadRadius: 1,
-                ),
-              ],
-            ),
-
+          child: Card(
             child: Padding(
               padding: const EdgeInsets.all(8),
               child: ListView(
@@ -79,7 +52,6 @@ class LoginPage extends StatelessWidget {
                     style: TextStyle(
                       fontSize: 18,
                       fontWeight: FontWeight.normal,
-                      color: Color(0xff45464D),
                     ),
                     textAlign: TextAlign.center,
                   ),
@@ -136,18 +108,12 @@ class LoginPage extends StatelessWidget {
                       ),
                       const Text(
                         'Remember Me',
-                        style: TextStyle(
-                          color: Color(0xff45464D),
-                        ),
                       ),
                       const Spacer(),
                       TextButton(
                         onPressed: () {},
                         child: const Text(
                           'Forgot Password ?',
-                          style: TextStyle(
-                            color: Color(0xff0058BE),
-                          ),
                         ),
                       ),
                     ],
