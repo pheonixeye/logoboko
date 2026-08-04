@@ -91,18 +91,18 @@ class CaseViewCard extends StatelessWidget {
                                   ? Icons.check_circle_outline
                                   : Icons.edit_document,
                               size: 12,
-                              // color: Color(
-                              //   _isCompleted ? 0xff2E7749 : 0xff45464D,
-                              // ),
+                              color: Color(
+                                _isCompleted ? 0xff2E7749 : 0xff45464D,
+                              ),
                             ),
                             const SizedBox(width: 4),
                             Text(
                               dummy.status,
-                              // style: TextStyle(
-                              //   color: _isCompleted
-                              //       ? const Color(0xff2E7749)
-                              //       : const Color(0xff45464D),
-                              // ),
+                              style: TextStyle(
+                                color: _isCompleted
+                                    ? const Color(0xff2E7749)
+                                    : const Color(0xff45464D),
+                              ),
                             ),
                             const SizedBox(width: 8),
                           ],

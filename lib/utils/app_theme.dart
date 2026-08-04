@@ -2,7 +2,9 @@
 
 import 'package:flutter/material.dart';
 
-class AppThemeLight {
+abstract class AppTheme {}
+
+class AppThemeLight extends AppTheme {
   // 1. Color Palette defined from the Clinical Precision design system
   static const Color _surface = Color(0xFFF7F9FB);
   static const Color _onSurface = Color(0xFF191C1E);
@@ -211,7 +213,7 @@ class AppThemeLight {
   }
 }
 
-class AppThemeDark {
+class AppThemeDark extends AppTheme {
   // 1. Color Palette Tokens (Hex converted to ARGB)
   static const Color _background = Color(0xFF0B1326);
   static const Color _surface = Color(0xFF0B1326);

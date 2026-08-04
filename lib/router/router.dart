@@ -2,12 +2,23 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:logoboko/pages/login_page/login_page.dart';
 import 'package:logoboko/pages/login_page/pages/dashboard_page/dashboard_page.dart';
+import 'package:logoboko/pages/login_page/pages/patient_directory_page/patient_directory_page.dart';
+import 'package:logoboko/pages/login_page/pages/procedure_logs_page/procedure_logs_page.dart';
+import 'package:logoboko/pages/login_page/pages/procedures_and_categories_page/procedures_and_categories_page.dart';
+import 'package:logoboko/pages/login_page/pages/profile_page/profile_page.dart';
+import 'package:logoboko/pages/login_page/pages/signature_requests_page/signature_requests_page.dart';
 import 'package:logoboko/pages/not_found_404/not_found_404.dart';
+import 'package:logoboko/widgets/app_skeleton/app_skeleton.dart';
 
 class AppRouter {
   static const loginPage = '/';
   static const notFound404 = '404';
   static const dashboard = 'app';
+  static const patientDirectory = 'patient_directory';
+  static const procedureLogs = 'procedure_logs';
+  static const signatureRequests = 'signature_requests';
+  static const proceduresAndCategories = 'procedures_and_categories';
+  static const profile = 'profile';
 
   static final GoRouter router = GoRouter(
     initialLocation: loginPage,
@@ -30,14 +41,73 @@ class AppRouter {
           );
         },
         routes: [
-          GoRoute(
-            path: dashboard,
-            name: dashboard,
-            builder: (context, state) {
-              return DashboardPage(
+          StatefulShellRoute.indexedStack(
+            builder: (context, state, navigationShell) {
+              return AppSkeleton(
                 key: state.pageKey,
+                navigationShell: navigationShell,
               );
             },
+            branches: [
+              StatefulShellBranch(
+                routes: [
+                  GoRoute(
+                    path: profile,
+                    name: profile,
+                    builder: (context, state) {
+                      return ProfilePage(
+                        key: state.pageKey,
+                      );
+                    },
+                  ),
+                  GoRoute(
+                    path: dashboard,
+                    name: dashboard,
+                    builder: (context, state) {
+                      return DashboardPage(
+                        key: state.pageKey,
+                      );
+                    },
+                  ),
+                  GoRoute(
+                    path: procedureLogs,
+                    name: procedureLogs,
+                    builder: (context, state) {
+                      return ProcedureLogsPage(
+                        key: state.pageKey,
+                      );
+                    },
+                  ),
+                  GoRoute(
+                    path: patientDirectory,
+                    name: patientDirectory,
+                    builder: (context, state) {
+                      return PatientDirectoryPage(
+                        key: state.pageKey,
+                      );
+                    },
+                  ),
+                  GoRoute(
+                    path: signatureRequests,
+                    name: signatureRequests,
+                    builder: (context, state) {
+                      return SignatureRequestsPage(
+                        key: state.pageKey,
+                      );
+                    },
+                  ),
+                  GoRoute(
+                    path: proceduresAndCategories,
+                    name: proceduresAndCategories,
+                    builder: (context, state) {
+                      return ProceduresAndCategoriesPage(
+                        key: state.pageKey,
+                      );
+                    },
+                  ),
+                ],
+              ),
+            ],
           ),
         ],
       ),
