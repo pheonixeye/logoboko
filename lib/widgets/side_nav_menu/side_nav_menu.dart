@@ -2,6 +2,7 @@ import 'dart:math';
 
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
+import 'package:logoboko/providers/px_auth.dart';
 import 'package:logoboko/providers/px_theme.dart';
 import 'package:logoboko/router/pages.dart';
 import 'package:logoboko/router/router.dart';
@@ -108,8 +109,12 @@ class SideNavMenu extends StatelessWidget {
             child: ListTile(
               leading: const Icon(Icons.logout),
               title: const Text('Log Out'),
-              onTap: () {
-                GoRouter.of(context).goNamed(AppRouter.loginPage);
+              onTap: () async {
+                final auth = context.read<PxAuth>();
+                await auth.logout();
+                if (context.mounted) {
+                  GoRouter.of(context).goNamed(AppRouter.loginPage);
+                }
               },
             ),
           ),

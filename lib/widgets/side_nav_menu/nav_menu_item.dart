@@ -11,7 +11,9 @@ class NavMenuItem extends StatelessWidget {
   Widget build(BuildContext context) {
     return Consumer<GoRouteInformationProvider>(
       builder: (context, r, _) {
-        final isSelected = r.value.uri.pathSegments.last == model.path;
+        final isSelected =
+            r.value.uri.pathSegments.isNotEmpty &&
+            (r.value.uri.pathSegments.last == model.path);
         return Padding(
           padding: const EdgeInsets.symmetric(horizontal: 8),
           child: Padding(

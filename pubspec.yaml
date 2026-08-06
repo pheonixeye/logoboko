@@ -31,6 +31,7 @@ dependencies:
   cached_network_image: ^3.4.1
   http: ^1.6.0
   intl: ^0.20.3
+  email_validator: ^3.0.0
 
 dev_dependencies:
   flutter_test:

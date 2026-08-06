@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
+import 'package:logoboko/api/auth_api.dart';
 import 'package:logoboko/pages/login_page/login_page.dart';
 import 'package:logoboko/pages/login_page/pages/dashboard_page/dashboard_page.dart';
 import 'package:logoboko/pages/login_page/pages/patient_directory_page/patient_directory_page.dart';
@@ -8,7 +9,10 @@ import 'package:logoboko/pages/login_page/pages/procedures_and_categories_page/p
 import 'package:logoboko/pages/login_page/pages/profile_page/profile_page.dart';
 import 'package:logoboko/pages/login_page/pages/signature_requests_page/signature_requests_page.dart';
 import 'package:logoboko/pages/not_found_404/not_found_404.dart';
+import 'package:logoboko/providers/_main.dart';
+import 'package:logoboko/providers/px_auth.dart';
 import 'package:logoboko/widgets/app_skeleton/app_skeleton.dart';
+import 'package:provider/provider.dart';
 
 class AppRouter {
   static const loginPage = '/';
@@ -20,8 +24,11 @@ class AppRouter {
   static const proceduresAndCategories = 'procedures_and_categories';
   static const profile = 'profile';
 
+  static final auth = PxAuth(api: const AuthApi());
+
   static final GoRouter router = GoRouter(
     initialLocation: loginPage,
+    refreshListenable: auth,
     debugLogDiagnostics: true,
     errorPageBuilder: (context, state) {
       return MaterialPage(
@@ -31,6 +38,14 @@ class AppRouter {
         ),
       );
     },
+    redirect: (context, state) async {
+      // final auth = context.read<PxAuth>();
+      if (!auth.isLoggedIn) {
+        print('auth.isLoggedIn : ${auth.isLoggedIn}');
+        return loginPage;
+      }
+      return null;
+    },
     routes: [
       GoRoute(
         path: loginPage,
@@ -39,6 +54,14 @@ class AppRouter {
           return LoginPage(
             key: state.pageKey,
           );
+        },
+        redirect: (context, state) async {
+          // final auth = context.read<PxAuth>();
+          if (auth.isLoggedIn) {
+            print('auth.isLoggedIn : ${auth.isLoggedIn}');
+            return '/$dashboard';
+          }
+          return null;
         },
         routes: [
           StatefulShellRoute.indexedStack(
