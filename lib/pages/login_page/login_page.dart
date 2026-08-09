@@ -1,9 +1,9 @@
+import 'dart:async';
+
 import 'package:email_validator/email_validator.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
-import 'package:go_router/go_router.dart';
 import 'package:logoboko/providers/px_auth.dart';
-import 'package:logoboko/router/router.dart';
 import 'package:logoboko/utils/app_assets.dart';
 import 'package:provider/provider.dart';
 
@@ -27,6 +27,7 @@ class _LoginPageState extends State<LoginPage> {
     super.initState();
     emailController = TextEditingController();
     passwordController = TextEditingController();
+    unawaited(context.read<PxAuth>().loginWithToken());
   }
 
   @override
@@ -105,6 +106,14 @@ class _LoginPageState extends State<LoginPage> {
                               controller: emailController,
                               decoration: const InputDecoration(
                                 hintText: 'e.g. test@example.com',
+                                suffix: IconButton(
+                                  iconSize: 16,
+                                  onPressed: null,
+                                  icon: Icon(
+                                    Icons.remove_red_eye,
+                                    color: Colors.transparent,
+                                  ),
+                                ),
                               ),
                               validator: (value) {
                                 if (value == null || value.isEmpty) {
@@ -205,9 +214,6 @@ class _LoginPageState extends State<LoginPage> {
                               rememberMe: rememberMe.value,
                             );
                           }
-                          // if (context.mounted) {
-                          //   GoRouter.of(context).goNamed(AppRouter.dashboard);
-                          // }
                         },
                         child: const Text(
                           'Login',

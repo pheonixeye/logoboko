@@ -40,6 +40,7 @@ class MyApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final router = Provider.of<AppRouter>(context, listen: false).router;
     return Consumer<PxTheme>(
       builder: (context, t, _) {
         return MaterialApp.router(
@@ -48,7 +49,7 @@ class MyApp extends StatelessWidget {
           themeMode: t.mode,
           theme: AppThemeLight.theme,
           darkTheme: AppThemeDark.theme,
-          routerConfig: AppRouter.router,
+          routerConfig: router,
         );
       },
     );

@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
-import 'package:logoboko/api/auth_api.dart';
 import 'package:logoboko/pages/login_page/login_page.dart';
 import 'package:logoboko/pages/login_page/pages/dashboard_page/dashboard_page.dart';
 import 'package:logoboko/pages/login_page/pages/patient_directory_page/patient_directory_page.dart';
@@ -9,12 +8,12 @@ import 'package:logoboko/pages/login_page/pages/procedures_and_categories_page/p
 import 'package:logoboko/pages/login_page/pages/profile_page/profile_page.dart';
 import 'package:logoboko/pages/login_page/pages/signature_requests_page/signature_requests_page.dart';
 import 'package:logoboko/pages/not_found_404/not_found_404.dart';
-import 'package:logoboko/providers/_main.dart';
 import 'package:logoboko/providers/px_auth.dart';
 import 'package:logoboko/widgets/app_skeleton/app_skeleton.dart';
-import 'package:provider/provider.dart';
 
 class AppRouter {
+  AppRouter({required this.auth});
+
   static const loginPage = '/';
   static const notFound404 = '404';
   static const dashboard = 'app';
@@ -24,11 +23,11 @@ class AppRouter {
   static const proceduresAndCategories = 'procedures_and_categories';
   static const profile = 'profile';
 
-  static final auth = PxAuth(api: const AuthApi());
+  final PxAuth auth;
 
-  static final GoRouter router = GoRouter(
+  late final GoRouter router = GoRouter(
     initialLocation: loginPage,
-    refreshListenable: auth,
+    refreshListenable: Listenable.merge([auth]),
     debugLogDiagnostics: true,
     errorPageBuilder: (context, state) {
       return MaterialPage(
@@ -39,11 +38,22 @@ class AppRouter {
       );
     },
     redirect: (context, state) async {
-      // final auth = context.read<PxAuth>();
-      if (!auth.isLoggedIn) {
-        print('auth.isLoggedIn : ${auth.isLoggedIn}');
+      final isLoggingIn = state.matchedLocation == loginPage;
+      if (!auth.isLoggedIn && !isLoggingIn) {
+        print('Router Redirect :-> auth.isLoggedIn : ${auth.isLoggedIn}');
         return loginPage;
       }
+      if (auth.isLoggedIn && isLoggingIn) {
+        print(
+          //
+          // ignore: leading_newlines_in_multiline_strings
+          '''Router Redirect :-> auth.isLoggedIn : ${auth.isLoggedIn}
+       :-> state.matchedLocation :-> ${state.matchedLocation}
+       ''',
+        );
+        return '/$dashboard';
+      }
+
       return null;
     },
     routes: [
@@ -55,14 +65,7 @@ class AppRouter {
             key: state.pageKey,
           );
         },
-        redirect: (context, state) async {
-          // final auth = context.read<PxAuth>();
-          if (auth.isLoggedIn) {
-            print('auth.isLoggedIn : ${auth.isLoggedIn}');
-            return '/$dashboard';
-          }
-          return null;
-        },
+
         routes: [
           StatefulShellRoute.indexedStack(
             builder: (context, state, navigationShell) {

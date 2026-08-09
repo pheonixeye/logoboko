@@ -15,9 +15,9 @@ const doctorFemale =
     'https://res.cloudinary.com/dw5zbj6pk/image/upload/v1785872801/doctor_female_lpd1g2.png';
 
 String get _getImageUrl {
-  final _rand = Random.secure();
-  final _bool = _rand.nextBool();
-  return _bool ? doctorMale : doctorFemale;
+  final rand = Random.secure();
+  final bool = rand.nextBool();
+  return bool ? doctorMale : doctorFemale;
 }
 
 class SideNavMenu extends StatelessWidget {
@@ -25,6 +25,7 @@ class SideNavMenu extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final routerState = GoRouterState.of(context);
     return Drawer(
       child: Column(
         children: [
@@ -80,7 +81,10 @@ class SideNavMenu extends StatelessWidget {
             ),
           ),
           ...pages.map((model) {
-            return NavMenuItem(model: model);
+            return NavMenuItem(
+              model: model,
+              matchedLocation: routerState.matchedLocation,
+            );
           }),
           const SizedBox(
             height: 10,
@@ -112,9 +116,6 @@ class SideNavMenu extends StatelessWidget {
               onTap: () async {
                 final auth = context.read<PxAuth>();
                 await auth.logout();
-                if (context.mounted) {
-                  GoRouter.of(context).goNamed(AppRouter.loginPage);
-                }
               },
             ),
           ),

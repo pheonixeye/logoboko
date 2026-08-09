@@ -3,7 +3,12 @@ import 'package:logoboko/api/auth_api.dart';
 import 'package:logoboko/models/user.dart';
 
 class PxAuth extends ChangeNotifier {
-  PxAuth({required this.api});
+  factory PxAuth({required AuthApi api}) {
+    return _instance(api: api);
+  }
+  PxAuth._({required this.api});
+
+  static PxAuth _instance({required AuthApi api}) => PxAuth._(api: api);
 
   final AuthApi api;
 

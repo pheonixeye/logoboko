@@ -1,4 +1,3 @@
-import 'package:flutter/material.dart';
 import 'package:logoboko/api/auth_api.dart';
 import 'package:logoboko/api/surgical_roles_api.dart';
 import 'package:logoboko/providers/px_auth.dart';
@@ -14,8 +13,8 @@ final List<SingleChildWidget> providers = [
       api: const AuthApi(),
     ),
   ),
-  ChangeNotifierProvider.value(
-    value: AppRouter.router.routeInformationProvider,
+  ProxyProvider<PxAuth, AppRouter>(
+    update: (context, auth, router) => AppRouter(auth: auth),
   ),
   ChangeNotifierProvider.value(
     value: PxTheme(),

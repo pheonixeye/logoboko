@@ -1,5 +1,6 @@
 import 'package:flutter/foundation.dart';
 import 'package:hive_ce/hive_ce.dart';
+import 'package:logoboko/exceptions/hive_store_exception.dart';
 
 class HiveService {
   factory HiveService() {
@@ -11,7 +12,7 @@ class HiveService {
 
   static HiveService get _instance => HiveService._();
 
-  late final Box<String> _box;
+  static late final Box<String> _box;
 
   Future<void> init() async {
     _box = await Hive.openBox<String>(_local);
@@ -21,18 +22,36 @@ class HiveService {
   }
 
   Future<void> add(String key, String value) async {
-    await _box.put(key, value);
+    try {
+      await _box.put(key, value);
+    } catch (e) {
+      throw HiveStoreException(e.toString());
+    }
   }
 
   Future<void> remove(String key) async {
-    await _box.delete(key);
+    if (_box.containsKey(key)) {
+      try {
+        await _box.delete(key);
+      } catch (e) {
+        throw HiveStoreException(e.toString());
+      }
+    }
   }
 
   String? get(String key) {
-    return _box.get(key);
+    try {
+      return _box.get(key);
+    } catch (e) {
+      throw HiveStoreException(e.toString());
+    }
   }
 
   Future<void> clear() async {
-    await _box.clear();
+    try {
+      await _box.clear();
+    } catch (e) {
+      throw HiveStoreException(e.toString());
+    }
   }
 }

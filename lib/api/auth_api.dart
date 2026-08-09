@@ -1,5 +1,6 @@
 import 'package:logoboko/api/pb_helper.dart';
 import 'package:logoboko/exceptions/auth_exception.dart';
+import 'package:logoboko/exceptions/hive_store_exception.dart';
 import 'package:logoboko/models/user.dart';
 import 'package:logoboko/services/hive_service.dart';
 import 'package:pocketbase/pocketbase.dart';
@@ -30,8 +31,8 @@ class AuthApi {
     if (rememberMe) {
       try {
         await HiveService().add('token', result.token);
-      } catch (e) {
-        //TODO
+      } on HiveStoreException catch (_) {
+        rethrow;
       }
     }
     return User.fromRecordAuth(result);
@@ -43,18 +44,21 @@ class AuthApi {
     String? token;
     try {
       token = HiveService().get('token');
-    } catch (e) {
-      //TODO
-      return null;
+    } on HiveStoreException catch (_) {
+      rethrow;
+      // return null;
     }
-    PbHelper.pb.authStore.save(token!, null);
-    try {
-      result = await PbHelper.pb.collection(collection).authRefresh();
-    } on ClientException catch (e) {
-      throw AuthException(e.originalError.toString());
-    }
+    if (token != null) {
+      PbHelper.pb.authStore.save(token, null);
 
-    return User.fromRecordAuth(result);
+      try {
+        result = await PbHelper.pb.collection(collection).authRefresh();
+      } on ClientException catch (e) {
+        throw AuthException(e.originalError.toString());
+      }
+      return User.fromRecordAuth(result);
+    }
+    throw AuthException('Unknown Error...');
   }
 
   Future<void> requestResetPassword(String email) async {
