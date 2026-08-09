@@ -28,6 +28,8 @@ class PxTheme extends ChangeNotifier {
       notifyListeners();
     }
   }
+
+  bool get isDarkTheme => _mode == ThemeMode.dark;
 }
 
 extension Toggler on ThemeMode {

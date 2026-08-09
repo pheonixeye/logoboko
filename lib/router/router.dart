@@ -112,6 +112,9 @@ class AppRouter {
                         key: state.pageKey,
                       );
                     },
+                    routes: [
+                      //TODO
+                    ],
                   ),
                   GoRoute(
                     path: signatureRequests,
