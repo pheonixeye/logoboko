@@ -1,9 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
+import 'package:go_router/go_router.dart';
 import 'package:logoboko/models/patient.dart';
 import 'package:logoboko/models/patient_status.dart';
 import 'package:logoboko/pages/login_page/pages/patient_directory_page/patient_info_card.dart';
 import 'package:logoboko/providers/px_theme.dart';
+import 'package:logoboko/router/router.dart';
 import 'package:provider/provider.dart';
 
 class PatientDirectoryPage extends StatelessWidget {
@@ -115,8 +117,14 @@ class PatientDirectoryPage extends StatelessWidget {
             child: FloatingActionButton(
               tooltip: 'Add New Patient',
               heroTag: 'add-new-patient-tag',
-              onPressed: () {
-                //TODO
+              onPressed: () async {
+                final patient = await GoRouter.of(
+                  context,
+                ).pushNamed<Patient?>(AppRouter.newPatient);
+                if (patient == null) {
+                  return;
+                }
+                print(patient.dob);
               },
               child: const Icon(Icons.add),
             ),

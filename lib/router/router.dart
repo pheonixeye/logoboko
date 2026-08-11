@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:logoboko/pages/login_page/login_page.dart';
 import 'package:logoboko/pages/login_page/pages/dashboard_page/dashboard_page.dart';
+import 'package:logoboko/pages/login_page/pages/patient_directory_page/pages/new_patient_page/new_patient_page.dart';
 import 'package:logoboko/pages/login_page/pages/patient_directory_page/patient_directory_page.dart';
 import 'package:logoboko/pages/login_page/pages/procedure_logs_page/procedure_logs_page.dart';
 import 'package:logoboko/pages/login_page/pages/procedures_and_categories_page/procedures_and_categories_page.dart';
@@ -22,6 +23,7 @@ class AppRouter {
   static const signatureRequests = 'signature_requests';
   static const proceduresAndCategories = 'procedures_and_categories';
   static const profile = 'profile';
+  static const newPatient = 'new_patient';
 
   final PxAuth auth;
 
@@ -113,7 +115,15 @@ class AppRouter {
                       );
                     },
                     routes: [
-                      //TODO
+                      GoRoute(
+                        path: newPatient,
+                        name: newPatient,
+                        builder: (context, state) {
+                          return NewPatientPage(
+                            key: state.pageKey,
+                          );
+                        },
+                      ),
                     ],
                   ),
                   GoRoute(

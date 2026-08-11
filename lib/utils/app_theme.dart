@@ -377,6 +377,18 @@ class AppThemeDark extends AppTheme {
         ),
       ),
 
+      outlinedButtonTheme: OutlinedButtonThemeData(
+        style: OutlinedButton.styleFrom(
+          foregroundColor: _secondary,
+          side: const BorderSide(color: _secondary, width: 1),
+          padding: const EdgeInsets.symmetric(vertical: 12, horizontal: 24),
+          textStyle: _buildTextTheme().labelLarge,
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(_radiusSmall),
+          ),
+        ),
+      ),
+
       // Component Theme: Bottom Navigation Bar
       bottomNavigationBarTheme: BottomNavigationBarThemeData(
         backgroundColor: _surfaceContainer,
