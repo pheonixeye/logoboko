@@ -1,6 +1,4 @@
 import 'package:equatable/equatable.dart';
-import 'package:intl/intl.dart';
-import 'package:logoboko/utils/app_constants.dart';
 
 class Patient extends Equatable {
   const Patient({
@@ -12,6 +10,7 @@ class Patient extends Equatable {
     required this.national_id,
     required this.mobile_no,
     required this.status,
+    required this.created,
   });
   factory Patient.fromJson(Map<String, dynamic> map) {
     return Patient(
@@ -25,6 +24,7 @@ class Patient extends Equatable {
       status: Map<String, dynamic>.from(
         map['status'] as Map<String, dynamic>,
       ),
+      created: DateTime.parse(map['created'] as String),
     );
   }
 
@@ -36,6 +36,7 @@ class Patient extends Equatable {
   final String national_id;
   final String mobile_no;
   final Map<String, dynamic> status;
+  final DateTime created;
 
   Patient copyWith({
     String? id,
@@ -46,6 +47,7 @@ class Patient extends Equatable {
     String? national_id,
     String? mobile_no,
     Map<String, dynamic>? status,
+    DateTime? created,
   }) {
     return Patient(
       id: id ?? this.id,
@@ -56,6 +58,7 @@ class Patient extends Equatable {
       national_id: national_id ?? this.national_id,
       mobile_no: mobile_no ?? this.mobile_no,
       status: status ?? this.status,
+      created: created ?? this.created,
     );
   }
 
@@ -64,7 +67,7 @@ class Patient extends Equatable {
       'id': id,
       'user_id': user_id,
       'name': name,
-      'dob': dob.millisecondsSinceEpoch,
+      'dob': dob.toIso8601String(),
       'sex': sex,
       'national_id': national_id,
       'mobile_no': mobile_no,
@@ -86,48 +89,7 @@ class Patient extends Equatable {
       national_id,
       mobile_no,
       status,
+      created,
     ];
   }
 }
-
-final List<Patient> dummyPatients = [
-  Patient(
-    id: 'uj2qnlcdjyz2abh',
-    user_id: 'tebavkbwtwkj6me',
-    name: 'Mohammed Ali Soliman Ahmed',
-    dob: DateTime(1977, 03, 05),
-    sex: 'male',
-    national_id: '27703050103832',
-    mobile_no: '01002355475',
-    status: {
-      DateFormat(AppConstants.App_DateFormat, 'en').format(DateTime.now()):
-          'In-Patient',
-    },
-  ),
-  Patient(
-    id: 'xf8t0mjx7hfhg1v',
-    user_id: 'tebavkbwtwkj6me',
-    name: 'Ahmed Hassan El Morsy Ali',
-    dob: DateTime(1982, 05, 12),
-    sex: 'male',
-    national_id: '28205120103832',
-    mobile_no: '01223544487',
-    status: {
-      DateFormat(AppConstants.App_DateFormat, 'en').format(DateTime.now()):
-          'Discharged',
-    },
-  ),
-  Patient(
-    id: 'xf8t0mjx7hfhg1v',
-    user_id: 'tebavkbwtwkj6me',
-    name: 'Hanan Yousry Ahmed Salem',
-    dob: DateTime(1999, 01, 25),
-    sex: 'female',
-    national_id: '29901250103832',
-    mobile_no: '01555326587',
-    status: {
-      DateFormat(AppConstants.App_DateFormat, 'en').format(DateTime.now()):
-          'Post-Op',
-    },
-  ),
-];

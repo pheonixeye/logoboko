@@ -15,6 +15,14 @@ class PxAuth extends ChangeNotifier {
   User? _user;
   User? get user => _user;
 
+  bool _isLoading = false;
+  bool get isLoading => _isLoading;
+
+  void _toggleLoading() {
+    _isLoading = !_isLoading;
+    notifyListeners();
+  }
+
   Future<void> loginWithEmailAndPassword(
     String email,
     String password, {
@@ -24,12 +32,13 @@ class PxAuth extends ChangeNotifier {
       // String? _fcmToken = await context
       //     .read<PxFirebaseNotifications>()
       //     .getFcmToken;
+      _toggleLoading();
       _user = await api.loginWithEmailAndPassword(
         email,
         password,
         rememberMe: rememberMe,
       );
-
+      _toggleLoading();
       // if (_fcmToken != null) {
       //   await api.updateFcmToken(
       //     user_id: _user!.id,
@@ -51,8 +60,9 @@ class PxAuth extends ChangeNotifier {
       // String? _fcmToken = await context
       //     .read<PxFirebaseNotifications>()
       //     .getFcmToken;
-
+      _toggleLoading();
       _user = await api.loginWithToken();
+      _toggleLoading();
 
       // print(_fcmToken);
       // if (_fcmToken != null) {

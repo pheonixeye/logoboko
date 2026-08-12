@@ -1,5 +1,6 @@
 import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_easyloading/flutter_easyloading.dart';
 import 'package:intl/date_symbol_data_local.dart';
 import 'package:logoboko/firebase_options.dart';
 import 'package:logoboko/providers/_main.dart';
@@ -43,6 +44,18 @@ class MyApp extends StatelessWidget {
     final router = Provider.of<AppRouter>(context, listen: false).router;
     return Consumer<PxTheme>(
       builder: (context, t, _) {
+        EasyLoading.instance
+          ..loadingStyle = t.isDarkTheme
+              ? EasyLoadingStyle.light
+              : EasyLoadingStyle.dark
+          ..indicatorType = EasyLoadingIndicatorType.fadingCircle
+          ..maskType = EasyLoadingMaskType.none
+          ..toastPosition = EasyLoadingToastPosition.bottom
+          ..textStyle = t.isDarkTheme
+              ? AppThemeLight.theme.textTheme.labelSmall
+              : AppThemeDark.theme.textTheme.labelSmall
+          ..displayDuration = const Duration(seconds: 2)
+          ..animationDuration = const Duration(milliseconds: 200);
         return MaterialApp.router(
           debugShowCheckedModeBanner: false,
           title: 'LogoBoko',
@@ -50,6 +63,7 @@ class MyApp extends StatelessWidget {
           theme: AppThemeLight.theme,
           darkTheme: AppThemeDark.theme,
           routerConfig: router,
+          builder: EasyLoading.init(),
         );
       },
     );

@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 import 'package:logoboko/models/patient.dart';
 import 'package:logoboko/models/patient_status.dart';
-import 'package:logoboko/utils/app_constants.dart';
 
 class PatientInfoCard extends StatelessWidget {
   const PatientInfoCard({
@@ -129,7 +128,7 @@ class PatientInfoCard extends StatelessWidget {
                 ),
                 SelectableText(
                   DateFormat(
-                    AppConstants.App_DateFormat,
+                    'dd-MM-yyyy',
                     'en',
                   ).format(patient.dob),
                   style: infoStyle,
@@ -151,6 +150,7 @@ class PatientInfoCard extends StatelessWidget {
                     const SizedBox(width: 10),
                   ],
                 ),
+                //TODO
                 SelectableText(
                   'Hip Arthroplasty',
                   style: Theme.of(
@@ -159,7 +159,7 @@ class PatientInfoCard extends StatelessWidget {
                 ),
                 SelectableText(
                   DateFormat(
-                    AppConstants.App_DateFormat,
+                    'dd-MM-yyyy',
                     'en',
                   ).format(patient.dob),
                   style: infoStyle,
@@ -174,7 +174,7 @@ class PatientInfoCard extends StatelessWidget {
                       child: Padding(
                         padding: const EdgeInsets.all(4),
                         child: Text(
-                          patient.status.values.last.toString(),
+                          patientStatus.status,
                           style: Theme.of(context).textTheme.labelSmall
                               ?.copyWith(
                                 color: patientStatus.color,

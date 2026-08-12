@@ -4,8 +4,10 @@ import 'package:flutter/services.dart';
 import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
 import 'package:logoboko/helpers/national_id_parser.dart';
+import 'package:logoboko/helpers/shell_function.dart';
 import 'package:logoboko/models/patient.dart';
 import 'package:logoboko/providers/px_auth.dart';
+import 'package:logoboko/providers/px_patients.dart';
 import 'package:logoboko/providers/px_theme.dart';
 import 'package:provider/provider.dart';
 
@@ -457,7 +459,7 @@ class _NewPatientPageState extends State<NewPatientPage> {
                   Padding(
                     padding: const EdgeInsets.all(8),
                     child: ElevatedButton.icon(
-                      onPressed: () {
+                      onPressed: () async {
                         if (formKey.currentState != null &&
                             formKey.currentState!.validate()) {
                           final patient = Patient(
@@ -465,12 +467,22 @@ class _NewPatientPageState extends State<NewPatientPage> {
                             user_id: context.read<PxAuth>().user_id,
                             name: nameController.text,
                             dob: dateOfBirth!,
-                            sex: _sexNotifier.value!,
+                            sex: _sexNotifier.value!.toLowerCase(),
                             national_id: nationalIdController.text,
                             mobile_no: mobileNoController.text,
                             status: const {},
+                            created: DateTime.now(),
                           );
-                          GoRouter.of(context).pop<Patient>(patient);
+                          await shellFunction(
+                            () async {
+                              await context
+                                  .read<PxPatients>()
+                                  .createPatientProfile(patient);
+                            },
+                          );
+                          if (context.mounted) {
+                            GoRouter.of(context).pop<Patient>(patient);
+                          }
                         }
                       },
                       label: const Padding(

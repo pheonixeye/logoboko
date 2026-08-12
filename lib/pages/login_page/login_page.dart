@@ -3,8 +3,10 @@ import 'dart:async';
 import 'package:email_validator/email_validator.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
+import 'package:logoboko/helpers/shell_function.dart';
 import 'package:logoboko/providers/px_auth.dart';
 import 'package:logoboko/utils/app_assets.dart';
+import 'package:logoboko/widgets/central/central_loading.dart';
 import 'package:provider/provider.dart';
 
 class LoginPage extends StatefulWidget {
@@ -203,24 +205,32 @@ class _LoginPageState extends State<LoginPage> {
                     ),
                     Padding(
                       padding: const EdgeInsets.all(16),
-                      child: ElevatedButton(
+                      child: ElevatedButton.icon(
                         onPressed: () async {
                           if (formKey.currentState != null &&
                               formKey.currentState!.validate()) {
                             final auth = context.read<PxAuth>();
-                            await auth.loginWithEmailAndPassword(
-                              emailController.text,
-                              passwordController.text,
-                              rememberMe: rememberMe.value,
-                            );
+                            await shellFunction(() async {
+                              await auth.loginWithEmailAndPassword(
+                                emailController.text,
+                                passwordController.text,
+                                rememberMe: rememberMe.value,
+                              );
+                            });
                           }
                         },
-                        child: const Text(
-                          'Login',
-                          style: TextStyle(
-                            fontWeight: FontWeight.bold,
+                        label: const Padding(
+                          padding: EdgeInsets.all(8),
+                          child: Text(
+                            'Login',
+                            style: TextStyle(
+                              fontWeight: FontWeight.bold,
+                            ),
                           ),
                         ),
+                        icon: context.read<PxAuth>().isLoading
+                            ? const ButtonLoadingIndicatior()
+                            : null,
                       ),
                     ),
                   ],
